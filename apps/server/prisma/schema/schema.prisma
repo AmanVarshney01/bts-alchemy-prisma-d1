@@ -3,9 +3,10 @@ generator client {
   output   = "../generated"
   moduleFormat = "esm"
   runtime = "workerd"
+  previewFeatures = ["driverAdapters"]
 }
 
 datasource db {
   provider = "sqlite"
-  url      = env("DATABASE_URL")
+  url      = "file:./dev.db"
 }

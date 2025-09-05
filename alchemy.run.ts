@@ -1,7 +1,5 @@
 import alchemy from "alchemy";
-import { Vite } from "alchemy/cloudflare";
-import { Worker } from "alchemy/cloudflare";
-import { D1Database } from "alchemy/cloudflare";
+import { D1Database, Vite, Worker } from "alchemy/cloudflare";
 import { Exec } from "alchemy/os";
 import { config } from "dotenv";
 
@@ -11,13 +9,20 @@ config({ path: "./apps/server/.env" });
 
 const app = await alchemy("my-better-t-app-3");
 
+// await Exec("db-generate", {
+// 	cwd: "apps/server",
+// 	command: "bun run db:generate",
+// });
+
 await Exec("db-generate", {
 	cwd: "apps/server",
 	command: "bun run db:generate",
+	// memoize: { patterns: ["prisma/schema.prisma"] },
 });
 
 const db = await D1Database("database", {
-	migrationsDir: "apps/server/src/db/migrations",
+	migrationsDir: "apps/server/prisma/migrations",
+	adopt: true,
 });
 
 export const web = await Vite("web", {

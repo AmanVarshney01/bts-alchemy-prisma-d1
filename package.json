@@ -20,7 +20,7 @@
 	"dependencies": {},
 	"devDependencies": {
 		"turbo": "^2.5.4",
-		"alchemy": "^0.63.0",
+		"alchemy": "link:alchemy",
 		"dotenv": "^17.2.1"
 	},
 	"packageManager": "bun@1.2.21"
