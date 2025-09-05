@@ -1,0 +1,21 @@
+// Better-T-Stack configuration file
+// safe to delete
+
+{
+	"$schema": "https://r2.better-t-stack.dev/schema.json",
+	"version": "2.40.4",
+	"createdAt": "2025-09-05T02:19:19.214Z",
+	"database": "sqlite",
+	"orm": "prisma",
+	"backend": "hono",
+	"runtime": "workers",
+	"frontend": ["tanstack-router"],
+	"addons": ["turborepo"],
+	"examples": ["todo"],
+	"auth": "better-auth",
+	"packageManager": "bun",
+	"dbSetup": "d1",
+	"api": "orpc",
+	"webDeploy": "alchemy",
+	"serverDeploy": "alchemy"
+}
